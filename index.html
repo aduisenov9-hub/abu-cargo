@@ -1,19 +1,19 @@
- 
+
 <!DOCTYPE html>
 <html lang="ky">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABU CARGO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+body{margin:0;background:#101010;color:#fff;font-family:Arial;padding-bottom:80px}
 header{background:#080808;padding:18px;border-bottom:1px solid #c49a35}
 .logo{font-size:25px;font-weight:bold;color:#e2b84c;letter-spacing:2px}
-.sub{font-size:11px;color:#aaa;margin-top:4px}
+.sub{font-size:11px;color:#aaa;margin-top:5px}
 main{max-width:850px;margin:auto;padding:15px}
 h2,h3{color:#e2b84c}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;background:#181818;border:1px solid #876b30;color:white;border-radius:8px;font-size:15px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#181818;border:1px solid #876b30;color:white;border-radius:8px;font-size:15px}
 label{color:#d9b75f;font-size:13px}
 button{cursor:pointer}
 .gold{background:#d6ad45;color:#111;border:0;padding:12px;border-radius:8px;font-weight:bold;width:100%;margin-top:7px}
@@ -43,6 +43,8 @@ button{cursor:pointer}
 .empty{text-align:center;color:#aaa;padding:25px}
 .small{font-size:12px;color:#aaa}
 .hidden{display:none!important}
+.bank{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #554323;border-radius:9px;margin:8px 0;background:#171717}
+.bank input{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -54,28 +56,24 @@ button{cursor:pointer}
 
 <main>
 
-<!-- КАТТАЛУУ -->
 <section id="authPage" class="page active">
  <div class="card">
   <h2>ABU CARGOга кош келиңиз!</h2>
   <div id="phoneStep">
-   <p>Телефон номериңизди жазыңыз.</p>
    <label>Телефон номери</label>
    <input id="regPhone" placeholder="+996 700 000 000">
-   <button class="gold" onclick="sendDemoCode()">Код алуу</button>
+   <button class="gold" onclick="sendCode()">Код алуу</button>
   </div>
   <div id="codeStep" class="hidden">
    <p>Сыноо коду: <b style="color:#e2b84c">123456</b></p>
    <label>Кодду киргизиңиз</label>
-   <input id="otp" inputmode="numeric" maxlength="6" placeholder="123456">
-   <button class="gold" onclick="verifyDemoCode()">Кирүү</button>
-   <button class="dark" onclick="backToPhone()">Артка</button>
+   <input id="otp" maxlength="6" inputmode="numeric" placeholder="123456">
+   <button class="gold" onclick="verifyCode()">Кирүү</button>
   </div>
-  <p class="note">Бул демо катталуу. Чыныгы SMS жөнөтүлбөйт.</p>
+  <p class="note">Демо версия: чыныгы SMS жөнөтүлбөйт.</p>
  </div>
 </section>
 
-<!-- БАШКЫ БЕТ -->
 <section id="homePage" class="page">
  <h2>Башкы бет</h2>
  <input id="search" placeholder="Товар издөө..." oninput="renderProducts()">
@@ -83,44 +81,58 @@ button{cursor:pointer}
  <div class="grid" id="products"></div>
 </section>
 
-<!-- СЕБЕТ -->
 <section id="cartPage" class="page">
- <h2>🛒 Менин себетим</h2>
+ <h2>🛒 Себет</h2>
  <div id="cartItems"></div>
  <div class="card">
-  <h3>Жалпы: <span id="total">0</span> сом</h3>
-  <p class="note">Карго акысы бул суммага кирбейт. Товар келгенде салмагына жараша өзүнчө төлөнөт.</p>
+  <h3>Товарлардын суммасы: <span id="total">0</span> сом</h3>
+  <p class="note">Карго акысы азыр эсептелбейт. Товар келгенде салмагына жараша өзүнчө төлөнөт.</p>
  </div>
+
  <div class="card">
-  <h3>Заказ берүү</h3>
+  <h2>📍 Пункт выдачи тандоо</h2>
+  <p class="note">Товарыңызды алып кете турган даяр даректи тандаңыз.</p>
+  <label>Жеткирүү пункту</label>
+  <select id="pickup"></select>
+ </div>
+
+ <div class="card">
+  <h2>💳 Төлөм ыкмасы</h2>
+  <p class="note">Демо үчүн банктардын бирин тандаңыз.</p>
+
+  <label class="bank"><input type="radio" name="bank" value="MBank"> MBank</label>
+  <label class="bank"><input type="radio" name="bank" value="O!Bank"> O!Bank</label>
+  <label class="bank"><input type="radio" name="bank" value="Элкарт"> Элкарт</label>
+  <label class="bank"><input type="radio" name="bank" value="BakAi"> BakAi</label>
+  <label class="bank"><input type="radio" name="bank" value="Optima Bank"> Optima Bank</label>
+
+  <p class="note">Бул тандоо чыныгы төлөм эмес. Банкка акча которулбайт.</p>
+ </div>
+
+ <div class="card">
+  <h2>Кардардын маалыматы</h2>
   <label>Аты-жөнү</label>
   <input id="buyerName" placeholder="Аты-жөнү">
-  <label>Дарек</label>
-  <textarea id="buyerAddress" placeholder="Шаар, көчө, үй номери"></textarea>
-  <button class="gold" onclick="placeOrder()">Заказды тиркеме аркылуу жөнөтүү</button>
+  <button class="gold" onclick="placeOrder()">Демо төлөмдү ырастап, заказ жөнөтүү</button>
  </div>
 </section>
 
-<!-- ЗАКАЗДАР -->
 <section id="ordersPage" class="page">
  <h2>📦 Менин заказдарым</h2>
  <div id="myOrders"></div>
 </section>
 
-<!-- ПРОФИЛЬ -->
 <section id="profilePage" class="page">
- <h2>👤 Менин профилим</h2>
+ <h2>👤 Профиль</h2>
  <div class="card">
   <label>Аты-жөнү</label>
   <input id="profileName" placeholder="Аты-жөнү">
   <label>Телефон</label>
   <input id="profilePhone" disabled>
-  <label>Дарек</label>
-  <textarea id="profileAddress" placeholder="Дарегиңиз"></textarea>
   <button class="gold" onclick="saveProfile()">Сактоо</button>
  </div>
  <div class="card">
-  <h3>Тандалган товарлар ❤️</h3>
+  <h3>❤️ Тандалган товарлар</h3>
   <div id="favorites"></div>
  </div>
  <div class="card">
@@ -130,10 +142,17 @@ button{cursor:pointer}
  <button class="dark" onclick="logout()">Аккаунттан чыгуу</button>
 </section>
 
-<!-- АДМИН -->
 <section id="adminPage" class="page">
- <h2>⚙️ ABU CARGO — Админ</h2>
- <button class="dark" onclick="showPage('homePage')">Башкы бетке кайтуу</button>
+ <h2>⚙️ Админ панель</h2>
+ <button class="dark" onclick="showPage('homePage')">Башкы бет</button>
+
+ <div class="card">
+  <h3>Пункт выдачи кошуу</h3>
+  <input id="newPickup" placeholder="Мисалы: Оразакун уулу Абдылда 35">
+  <button class="gold" onclick="addPickup()">Пункт кошуу</button>
+  <div id="pickupAdmin"></div>
+ </div>
+
  <div class="card">
   <h3>Бардык заказдар</h3>
   <div id="adminOrders"></div>
@@ -165,12 +184,14 @@ let currentUser=localStorage.getItem("abuUser")||"";
 let cart=JSON.parse(localStorage.getItem("abuCart")||"[]");
 let orders=JSON.parse(localStorage.getItem("abuOrders")||"[]");
 let favorites=JSON.parse(localStorage.getItem("abuFavorites")||"[]");
+let pickups=JSON.parse(localStorage.getItem("abuPickups")||"null")||
+["Оразакун уулу Абдылда 35"];
 let category="Баары";
 
-function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-function sendDemoCode(){
+function sendCode(){
  let p=document.getElementById("regPhone").value.trim();
  if(p.length<9){alert("Телефон номерин туура жазыңыз");return}
  sessionStorage.setItem("abuPendingPhone",p);
@@ -178,18 +199,12 @@ function sendDemoCode(){
  document.getElementById("codeStep").classList.remove("hidden");
 }
 
-function backToPhone(){
- document.getElementById("phoneStep").classList.remove("hidden");
- document.getElementById("codeStep").classList.add("hidden");
-}
-
-function verifyDemoCode(){
- let code=document.getElementById("otp").value.trim();
- if(code!=="123456"){alert("Код туура эмес");return}
+function verifyCode(){
+ if(document.getElementById("otp").value!=="123456"){alert("Код туура эмес");return}
  currentUser=sessionStorage.getItem("abuPendingPhone");
  localStorage.setItem("abuUser",currentUser);
  let users=JSON.parse(localStorage.getItem("abuProfiles")||"{}");
- if(!users[currentUser])users[currentUser]={name:"",address:""};
+ if(!users[currentUser])users[currentUser]={name:""};
  save("abuProfiles",users);
  startApp();
 }
@@ -198,9 +213,7 @@ function startApp(){
  document.getElementById("authPage").classList.remove("active");
  document.getElementById("bottomNav").classList.remove("hidden");
  showPage("homePage");
- loadProfile();
- renderCategories();
- renderProducts();
+ renderCategories();renderProducts();loadProfile();renderPickup();
 }
 
 function showPage(id,btn){
@@ -208,83 +221,85 @@ function showPage(id,btn){
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
  if(btn)btn.classList.add("active");
- if(id==="cartPage")renderCart();
+ if(id==="cartPage"){renderCart();renderPickup();loadProfile()}
  if(id==="ordersPage")renderMyOrders();
  if(id==="profilePage"){loadProfile();renderFavorites()}
+ if(id==="adminPage"){renderAdmin();renderPickupAdmin()}
 }
 
 function renderCategories(){
  let cats=["Баары","Кийим","Бут кийим","Сумка","Аксессуар"];
  document.getElementById("categories").innerHTML=cats.map(c=>
- `<button class="${category===c?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`
- ).join("");
+ `<button class="${category===c?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`).join("");
 }
-
 function chooseCategory(c){category=c;renderCategories();renderProducts()}
 
-function card(p){
+function productCard(p){
  return `<div class="product">
  <button class="heart" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"❤️":"♡"}</button>
  <img src="${p.image}" onerror="this.src='https://placehold.co/400x300/222/gold?text=ABU+CARGO'">
- <div class="pinfo">
- <div class="pname">${safe(p.name)}</div>
+ <div class="pinfo"><div class="pname">${safe(p.name)}</div>
  <div class="price">${p.price} сом</div>
  <button class="gold" onclick="addCart(${p.id})">Себетке кошуу</button>
- <button class="dark" onclick="buyNow(${p.id})">Дароо заказ берүү</button>
- </div></div>`;
+ <button class="dark" onclick="buyNow(${p.id})">Дароо заказ берүү</button></div></div>`;
 }
 
 function renderProducts(){
  let q=document.getElementById("search").value.toLowerCase();
  let list=productsData.filter(p=>(category==="Баары"||p.category===category)&&p.name.toLowerCase().includes(q));
- document.getElementById("products").innerHTML=list.length?list.map(card).join(""):'<div class="empty">Товар жок</div>';
+ document.getElementById("products").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">Товар жок</div>';
 }
 
 function addCart(id){
- let item=cart.find(x=>x.id===id);
- if(item)item.qty++;else cart.push({id,qty:1});
- save("abuCart",cart);alert("Себетке кошулду!");
+ let x=cart.find(p=>p.id===id);if(x)x.qty++;else cart.push({id,qty:1});
+ save("abuCart",cart);alert("Себетке кошулду");
 }
-
 function buyNow(id){cart=[{id,qty:1}];save("abuCart",cart);showPage("cartPage");renderCart()}
 
 function changeQty(id,n){
  let x=cart.find(p=>p.id===id);if(!x)return;
- x.qty+=n;if(x.qty<1)cart=cart.filter(p=>p.id!==id);
+ x.qty+=n;if(x.qty<=0)cart=cart.filter(p=>p.id!==id);
  save("abuCart",cart);renderCart();
 }
-
 function renderCart(){
  let total=0;
- let html=cart.map(x=>{
-  let p=productsData.find(y=>y.id===x.id);if(!p)return "";
-  total+=p.price*x.qty;
-  return `<div class="row"><img src="${p.image}"><div class="rowinfo"><b>${safe(p.name)}</b><p>${p.price*x.qty} сом</p><button onclick="changeQty(${p.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${p.id},1)">+</button></div></div>`;
- }).join("");
- document.getElementById("cartItems").innerHTML=html||'<div class="empty">Себет бош</div>';
+ document.getElementById("cartItems").innerHTML=cart.map(x=>{
+ let p=productsData.find(y=>y.id===x.id);if(!p)return "";
+ total+=p.price*x.qty;
+ return `<div class="row"><img src="${p.image}"><div class="rowinfo"><b>${safe(p.name)}</b><p>${p.price*x.qty} сом</p><button onclick="changeQty(${p.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${p.id},1)">+</button></div></div>`;
+ }).join("")||'<div class="empty">Себет бош</div>';
  document.getElementById("total").textContent=total;
 }
 
+function renderPickup(){
+ document.getElementById("pickup").innerHTML=pickups.map((p,i)=>`<option value="${i}">${safe(p)}</option>`).join("");
+}
+
 function placeOrder(){
- if(!currentUser){alert("Адегенде катталыңыз");return}
+ if(!currentUser){alert("Катталыңыз");return}
  if(!cart.length){alert("Себет бош");return}
- let users=JSON.parse(localStorage.getItem("abuProfiles")||"{}");
  let name=document.getElementById("buyerName").value.trim();
- let address=document.getElementById("buyerAddress").value.trim();
- if(!name||!address){alert("Аты-жөнүңүздү жана дарегиңизди толтуруңуз");return}
+ let pickupIndex=document.getElementById("pickup").value;
+ let bank=document.querySelector('input[name="bank"]:checked');
+ if(!name){alert("Атыңызды жазыңыз");return}
+ if(!pickups.length){alert("Пункт выдачи жок");return}
+ if(!bank){alert("Банк тандаңыз");return}
  let items=cart.map(x=>{
   let p=productsData.find(y=>y.id===x.id);
   return {name:p.name,price:p.price,qty:x.qty};
  });
  let total=items.reduce((s,x)=>s+x.price*x.qty,0);
- let order={
-  id:Date.now(),phone:currentUser,name,address,
-  items,total,status:"Кабыл алынды",weight:0,cargo:0,
-  date:new Date().toLocaleString("ky-KG")
+ let o={
+  id:Date.now(),phone:currentUser,name,
+  pickup:pickups[Number(pickupIndex)],
+  bank:bank.value,items,total,
+  status:"Демо заказ кабыл алынды",
+  weight:0,cargo:0,date:new Date().toLocaleString("ky-KG")
  };
- orders.unshift(order);save("abuOrders",orders);
+ if(!confirm("Бул сыноо төлөмү гана. Акча алынбайт. Демо заказды жөнөтөсүзбү?"))return;
+ orders.unshift(o);save("abuOrders",orders);
  cart=[];save("abuCart",cart);renderCart();
- alert("Заказ тиркемеге кабыл алынды!");
+ alert("Демо заказ тиркемеге катталды!");
  showPage("ordersPage");
 }
 
@@ -293,11 +308,13 @@ function renderMyOrders(){
  document.getElementById("myOrders").innerHTML=mine.length?mine.map(o=>`
  <div class="card"><b>Заказ № ${o.id}</b>
  <p class="small">${safe(o.date)}</p>
- <p>Статус: <b style="color:#e2b84c">${safe(o.status)}</b></p>
+ <p>Пункт выдачи: ${safe(o.pickup)}</p>
+ <p>Төлөм тандоосу: ${safe(o.bank)}</p>
+ <p>Статус: <b>${safe(o.status)}</b></p>
  ${o.items.map(x=>`<p>${safe(x.name)} × ${x.qty} — ${x.price*x.qty} сом</p>`).join("")}
  <h3>${o.total} сом</h3>
- ${o.weight>0?`<p>Салмагы: ${o.weight} кг</p><p>Карго: ${o.cargo} сом</p>`:"<p class='note'>Карго акысы товар келгенде эсептелет.</p>"}
- </div>`).join(""):'<div class="empty">Азырынча заказ жок</div>';
+ <p class="note">Демо төлөм: акча алынган жок. Карго акысы кийин эсептелет.</p>
+ </div>`).join(""):'<div class="empty">Заказ жок</div>';
 }
 
 function loadProfile(){
@@ -305,81 +322,83 @@ function loadProfile(){
  let p=users[currentUser]||{};
  document.getElementById("profileName").value=p.name||"";
  document.getElementById("profilePhone").value=currentUser;
- document.getElementById("profileAddress").value=p.address||"";
  document.getElementById("buyerName").value=p.name||"";
- document.getElementById("buyerAddress").value=p.address||"";
 }
-
 function saveProfile(){
  let users=JSON.parse(localStorage.getItem("abuProfiles")||"{}");
- users[currentUser]={
- name:document.getElementById("profileName").value.trim(),
- address:document.getElementById("profileAddress").value.trim()
- };
- save("abuProfiles",users);alert("Профиль сакталды!");
+ users[currentUser]={name:document.getElementById("profileName").value.trim()};
+ save("abuProfiles",users);alert("Профиль сакталды");
 }
-
 function toggleFavorite(id){
- if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
- else favorites.push(id);
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);else favorites.push(id);
  save("abuFavorites",favorites);renderProducts();renderFavorites();
 }
-
 function renderFavorites(){
  let list=productsData.filter(p=>favorites.includes(p.id));
- document.getElementById("favorites").innerHTML=list.length?list.map(card).join(""):'<p class="note">Тандалган товар жок</p>';
+ document.getElementById("favorites").innerHTML=list.length?list.map(productCard).join(""):"Тандалган товар жок";
 }
 
 function openAdmin(){
  let pin=prompt("Админдин сыноо PIN кодун киргизиңиз:");
  if(pin!==ADMIN_PIN){alert("PIN туура эмес");return}
- showPage("adminPage");renderAdmin();
+ showPage("adminPage");
 }
-
+function addPickup(){
+ let v=document.getElementById("newPickup").value.trim();
+ if(!v)return alert("Даректи жазыңыз");
+ if(pickups.includes(v))return alert("Бул дарек бар");
+ pickups.push(v);save("abuPickups",pickups);
+ document.getElementById("newPickup").value="";
+ renderPickupAdmin();renderPickup();alert("Пункт кошулду");
+}
+function removePickup(i){
+ if(!confirm("Бул пунктту өчүрөсүзбү?"))return;
+ pickups.splice(i,1);save("abuPickups",pickups);renderPickupAdmin();renderPickup();
+}
+function renderPickupAdmin(){
+ document.getElementById("pickupAdmin").innerHTML=pickups.map((p,i)=>
+ `<div class="row"><div class="rowinfo">${safe(p)}</div><button onclick="removePickup(${i})">Өчүрүү</button></div>`).join("");
+}
 function renderAdmin(){
  document.getElementById("adminOrders").innerHTML=orders.length?orders.map(o=>`
  <div class="card">
  <b>Заказ № ${o.id}</b>
- <p>Кардар: ${safe(o.name)}</p>
- <p>Телефон: ${safe(o.phone)}</p>
- <p>Дарек: ${safe(o.address)}</p>
+ <p>Кардар: ${safe(o.name)} (${safe(o.phone)})</p>
+ <p>Пункт: ${safe(o.pickup)}</p>
+ <p>Банк тандоосу: ${safe(o.bank)}</p>
  ${o.items.map(x=>`<p>${safe(x.name)} × ${x.qty}</p>`).join("")}
  <h3>${o.total} сом</h3>
- <label>Заказ статусу</label>
- <select onchange="updateStatus(${o.id},this.value)">
- ${["Кабыл алынды","Иштетилүүдө","Жолдо","Келди","Берилди"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+ <label>Статус</label>
+ <select onchange="changeStatus(${o.id},this.value)">
+ ${["Демо заказ кабыл алынды","Иштетилүүдө","Жолдо","Келди","Берилди"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
  </select>
  <label>Салмагы (кг)</label>
- <input type="number" min="0" step="0.01" id="w${o.id}" value="${o.weight||""}" placeholder="Мисалы: 1.5">
+ <input type="number" min="0" step="0.01" id="w${o.id}" value="${o.weight||""}">
  <label>Карго акысы (сом)</label>
- <input type="number" min="0" id="c${o.id}" value="${o.cargo||""}" placeholder="Карго суммасы">
+ <input type="number" min="0" id="c${o.id}" value="${o.cargo||""}">
  <button class="gold" onclick="saveCargo(${o.id})">Салмак жана карго сактоо</button>
  </div>`).join(""):'<div class="empty">Заказ жок</div>';
 }
-
-function updateStatus(id,status){
+function changeStatus(id,v){
  let o=orders.find(x=>x.id===id);if(!o)return;
- o.status=status;save("abuOrders",orders);renderAdmin();
+ o.status=v;save("abuOrders",orders);renderAdmin();
 }
-
 function saveCargo(id){
  let o=orders.find(x=>x.id===id);if(!o)return;
  o.weight=Number(document.getElementById("w"+id).value)||0;
  o.cargo=Number(document.getElementById("c"+id).value)||0;
  save("abuOrders",orders);renderAdmin();alert("Сакталды");
 }
-
 function logout(){
  if(!confirm("Аккаунттан чыгасызбы?"))return;
  localStorage.removeItem("abuUser");currentUser="";
  document.getElementById("bottomNav").classList.add("hidden");
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById("authPage").classList.add("active");
- backToPhone();
- document.getElementById("otp").value="";
+ document.getElementById("phoneStep").classList.remove("hidden");
+ document.getElementById("codeStep").classList.add("hidden");
 }
-
-if(currentUser){startApp()}
+if(currentUser)startApp();
 </script>
 </body>
  </html>
