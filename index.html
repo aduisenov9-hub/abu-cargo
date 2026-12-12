@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABU CARGO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#171717;padding:22px;text-align:center;border-bottom:2px solid #d6aa45}
+.logo{font-size:30px;font-weight:bold;color:#e5b84e}
+.logo span{color:white}
+.hero{text-align:center;padding:55px 20px;background:linear-gradient(140deg,#242424,#080808)}
+h1{font-size:32px;color:#edc45e}
+button{background:#d8ae4b;color:#111;border:0;padding:13px 22px;border-radius:9px;font-weight:bold}
+input{padding:14px;border-radius:9px;border:1px solid #d8ae4b;width:90%;max-width:400px}
+section{padding:25px 18px}
+.card{background:#202020;padding:20px;margin:12px 0;border-radius:12px;border:1px solid #514323}
+h2{color:#e8bd55}
+footer{text-align:center;padding:25px;background:#171717;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ABU <span>CARGO</span></div>
+<p>Кытайдан Кыргызстанга жеткирүү</p>
+</header>
+<div class="hero">
+<h1>ABU CARGO</h1>
+<p>Заказдарыңызды биз менен оңой алыңыз!</p>
+<p>Кытай 🇨🇳 → Кыргызстан 🇰🇬</p>
+<button onclick="document.getElementById('contact').scrollIntoView()">Байланышуу</button>
+</div>
+<section>
+<h2>Товар издөө</h2>
+<input id="search" placeholder="Товардын атын жазыңыз..." oninput="findItem()">
+<div id="result"></div>
+</section>
+<section>
+<h2>Кызматтарыбыз</h2>
+<div class="card">📦 Кытайдан товар жеткирүү</div>
+<div class="card">🚚 Кыргызстан боюнча жеткирүү</div>
+<div class="card">🏢 Караколдо товар алуу</div>
+<div class="card">📱 Заказ боюнча жардам</div>
+</section>
+<section id="contact">
+<h2>Байланыш</h2>
+<div class="card">
+<p>ABU CARGO колдоо кызматы</p>
+<p>☎️ 0227 041575</p>
+</div>
+</section>
+<footer>© 2026 ABU CARGO. Бардык укуктар корголгон.</footer>
+<script>
+function findItem(){
+let q=document.getElementById('search').value.trim();
+document.getElementById('result').innerHTML=q?
+'<div class="card">«'+q.replace(/[&<>"']/g,'')+'» боюнча маалымат алуу үчүн 0227 041575 номерине кайрылыңыз.</div>':'';
+}
+</script>
+</body>
+  </html>
