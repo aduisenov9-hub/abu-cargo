@@ -1,198 +1,386 @@
+ 
 <!DOCTYPE html>
 <html lang="ky">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABU CARGO — Соода</title>
+<title>ABU CARGO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#191919;padding:17px;position:sticky;top:0;z-index:5;border-bottom:1px solid #bd963f}
-.logo{font-size:26px;font-weight:bold;color:#e8bd55}
-.logo span{color:white}
-.small{font-size:12px;color:#aaa}
-.search{width:100%;padding:13px;border-radius:10px;border:1px solid #bd963f;background:#292929;color:white;margin-top:14px;font-size:16px}
-nav{display:flex;gap:9px;overflow:auto;padding:13px}
-nav button{white-space:nowrap;background:#292929;color:white;border:1px solid #bd963f;padding:10px 14px;border-radius:20px}
-nav button.active{background:#d6ad4c;color:#111}
-h2{padding:0 15px;color:#e8bd55}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
-.product{background:#202020;border-radius:13px;overflow:hidden;border:1px solid #383838}
-.product img{width:100%;height:160px;object-fit:cover;background:#333}
-.info{padding:10px}
-.name{font-size:14px;min-height:34px}
-.price{color:#f0c75e;font-size:18px;font-weight:bold;margin:9px 0}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+header{background:#080808;padding:18px;border-bottom:1px solid #c49a35}
+.logo{font-size:25px;font-weight:bold;color:#e2b84c;letter-spacing:2px}
+.sub{font-size:11px;color:#aaa;margin-top:4px}
+main{max-width:850px;margin:auto;padding:15px}
+h2,h3{color:#e2b84c}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;background:#181818;border:1px solid #876b30;color:white;border-radius:8px;font-size:15px}
+label{color:#d9b75f;font-size:13px}
 button{cursor:pointer}
-.add,.buy{width:100%;padding:11px;border:0;border-radius:8px;font-weight:bold;margin-top:7px}
-.add{background:#d6ad4c;color:#111}
-.buy{background:#333;color:white;border:1px solid #d6ad4c}
-#cart,#checkout{padding:15px;background:#1b1b1b;margin:15px;border-radius:12px}
-.cartitem{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #444;font-size:14px}
-.cartitem button{background:#333;color:white;border:0;padding:6px 10px;border-radius:5px}
-.total{font-size:18px;color:#f0c75e;font-weight:bold;margin-top:12px}
-input,textarea{width:100%;padding:12px;margin:6px 0;background:#292929;color:white;border:1px solid #555;border-radius:8px}
-footer{text-align:center;padding:25px;color:#aaa}
+.gold{background:#d6ad45;color:#111;border:0;padding:12px;border-radius:8px;font-weight:bold;width:100%;margin-top:7px}
+.dark{background:#222;color:#e2b84c;border:1px solid #94732c;padding:10px;border-radius:8px;width:100%;margin-top:7px}
+.page{display:none}
+.page.active{display:block}
+.card{background:#1c1c1c;border:1px solid #554323;padding:14px;border-radius:12px;margin:12px 0}
+.note{font-size:13px;color:#c6b98e;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:#1c1c1c;border:1px solid #554323;border-radius:12px;overflow:hidden;position:relative}
+.product img{width:100%;height:145px;object-fit:cover}
+.pinfo{padding:10px}
+.pname{font-weight:bold;min-height:35px}
+.price{color:#e7bd54;font-weight:bold;font-size:18px;margin:8px 0}
+.heart{position:absolute;right:8px;top:8px;border:0;border-radius:50%;background:#111d;color:white;font-size:22px;width:36px;height:36px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#080808;border-top:1px solid #9e7b30;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+.nav button{background:none;border:0;color:#aaa;font-size:12px}
+.nav button.active{color:#e2b84c}
+.nav span{display:block;font-size:21px}
+.cat{display:flex;gap:7px;overflow:auto;padding:10px 0}
+.cat button{white-space:nowrap;background:#222;color:#e2b84c;border:1px solid #94732c;border-radius:20px;padding:9px 13px}
+.cat button.active{background:#d6ad45;color:#111}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #444}
+.row img{width:65px;height:65px;object-fit:cover;border-radius:8px}
+.rowinfo{flex:1}
+.row button{padding:5px 10px;background:#333;color:#e2b84c;border:1px solid #94732c;border-radius:5px}
+.empty{text-align:center;color:#aaa;padding:25px}
+.small{font-size:12px;color:#aaa}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ABU <span>CARGO</span></div>
-<div class="small">Кытайдан Кыргызстанга жеткирүү</div>
-<input class="search" id="search" placeholder="🔍 Товар издөө...">
+ <div class="logo">ABU CARGO</div>
+ <div class="sub">ОНЛАЙН СООДА ПЛАТФОРМАСЫ</div>
 </header>
 
-<nav id="categories">
-<button class="active" data-cat="Баары">Баары</button>
-<button data-cat="Кийим">Кийим</button>
-<button data-cat="Бут кийим">Бут кийим</button>
-<button data-cat="Сумка">Сумка</button>
-<button data-cat="Аксессуар">Аксессуар</button>
+<main>
+
+<!-- КАТТАЛУУ -->
+<section id="authPage" class="page active">
+ <div class="card">
+  <h2>ABU CARGOга кош келиңиз!</h2>
+  <div id="phoneStep">
+   <p>Телефон номериңизди жазыңыз.</p>
+   <label>Телефон номери</label>
+   <input id="regPhone" placeholder="+996 700 000 000">
+   <button class="gold" onclick="sendDemoCode()">Код алуу</button>
+  </div>
+  <div id="codeStep" class="hidden">
+   <p>Сыноо коду: <b style="color:#e2b84c">123456</b></p>
+   <label>Кодду киргизиңиз</label>
+   <input id="otp" inputmode="numeric" maxlength="6" placeholder="123456">
+   <button class="gold" onclick="verifyDemoCode()">Кирүү</button>
+   <button class="dark" onclick="backToPhone()">Артка</button>
+  </div>
+  <p class="note">Бул демо катталуу. Чыныгы SMS жөнөтүлбөйт.</p>
+ </div>
+</section>
+
+<!-- БАШКЫ БЕТ -->
+<section id="homePage" class="page">
+ <h2>Башкы бет</h2>
+ <input id="search" placeholder="Товар издөө..." oninput="renderProducts()">
+ <div class="cat" id="categories"></div>
+ <div class="grid" id="products"></div>
+</section>
+
+<!-- СЕБЕТ -->
+<section id="cartPage" class="page">
+ <h2>🛒 Менин себетим</h2>
+ <div id="cartItems"></div>
+ <div class="card">
+  <h3>Жалпы: <span id="total">0</span> сом</h3>
+  <p class="note">Карго акысы бул суммага кирбейт. Товар келгенде салмагына жараша өзүнчө төлөнөт.</p>
+ </div>
+ <div class="card">
+  <h3>Заказ берүү</h3>
+  <label>Аты-жөнү</label>
+  <input id="buyerName" placeholder="Аты-жөнү">
+  <label>Дарек</label>
+  <textarea id="buyerAddress" placeholder="Шаар, көчө, үй номери"></textarea>
+  <button class="gold" onclick="placeOrder()">Заказды тиркеме аркылуу жөнөтүү</button>
+ </div>
+</section>
+
+<!-- ЗАКАЗДАР -->
+<section id="ordersPage" class="page">
+ <h2>📦 Менин заказдарым</h2>
+ <div id="myOrders"></div>
+</section>
+
+<!-- ПРОФИЛЬ -->
+<section id="profilePage" class="page">
+ <h2>👤 Менин профилим</h2>
+ <div class="card">
+  <label>Аты-жөнү</label>
+  <input id="profileName" placeholder="Аты-жөнү">
+  <label>Телефон</label>
+  <input id="profilePhone" disabled>
+  <label>Дарек</label>
+  <textarea id="profileAddress" placeholder="Дарегиңиз"></textarea>
+  <button class="gold" onclick="saveProfile()">Сактоо</button>
+ </div>
+ <div class="card">
+  <h3>Тандалган товарлар ❤️</h3>
+  <div id="favorites"></div>
+ </div>
+ <div class="card">
+  <h3>Админ бөлүмү</h3>
+  <button class="dark" onclick="openAdmin()">Админге кирүү</button>
+ </div>
+ <button class="dark" onclick="logout()">Аккаунттан чыгуу</button>
+</section>
+
+<!-- АДМИН -->
+<section id="adminPage" class="page">
+ <h2>⚙️ ABU CARGO — Админ</h2>
+ <button class="dark" onclick="showPage('homePage')">Башкы бетке кайтуу</button>
+ <div class="card">
+  <h3>Бардык заказдар</h3>
+  <div id="adminOrders"></div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav hidden" id="bottomNav">
+ <button class="active" onclick="showPage('homePage',this)"><span>⌂</span>Башкы бет</button>
+ <button onclick="showPage('cartPage',this)"><span>🛒</span>Себет</button>
+ <button onclick="showPage('ordersPage',this)"><span>📦</span>Заказдар</button>
+ <button onclick="showPage('profilePage',this)"><span>👤</span>Профиль</button>
 </nav>
 
-<h2>🔥 Популярдуу товарлар</h2>
-<div class="products" id="products"></div>
-
-<section id="cart">
-<h2>🛒 Менин себетим</h2>
-<div id="cartItems">Себет азырынча бош.</div>
-<div class="total" id="total">Товардын жалпы баасы: 0 сом</div>
-<p class="small">🚚 Карго акысы товар Кыргызстанга келгенде, салмагына жараша өзүнчө төлөнөт.</p>
-</section>
-
-<section id="checkout">
-<h2>📦 Заказ берүү</h2>
-<input id="customer" placeholder="Аты-жөнүңүз">
-<input id="phone" placeholder="Телефон номериңиз">
-<input id="address" placeholder="Жеткирүү же алуу дареги">
-<button class="add" onclick="order()">ЗАКАЗДЫ ТЕКШЕРҮҮ</button>
-<p id="message" class="small"></p>
-</section>
-
-<footer>
-<div class="logo">ABU CARGO</div>
-<p>Кытай 🇨🇳 → Кыргызстан 🇰🇬</p>
-<p>Колдоо кызматы: 0227 041575</p>
-<p>© 2026 ABU CARGO</p>
-</footer>
-
 <script>
-const products=[
-{id:1,name:"Кара худи",cat:"Кийим",price:1200,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"},
-{id:2,name:"Ак футболка",cat:"Кийим",price:650,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
-{id:3,name:"Кроссовка",cat:"Бут кийим",price:2500,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-{id:4,name:"Кара сумка",cat:"Сумка",price:1500,img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"},
-{id:5,name:"Кол саат",cat:"Аксессуар",price:950,img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"},
-{id:6,name:"Куртка",cat:"Кийим",price:3200,img:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=500"}
+const ADMIN_PIN="2468";
+
+const productsData=[
+{id:1,name:"Эркектердин худиси",price:1200,category:"Кийим",image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"},
+{id:2,name:"Футболка",price:650,category:"Кийим",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+{id:3,name:"Спорттук бут кийим",price:1800,category:"Бут кийим",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{id:4,name:"Сумка",price:950,category:"Сумка",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"},
+{id:5,name:"Кол саат",price:1400,category:"Аксессуар",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600"},
+{id:6,name:"Куртка",price:2500,category:"Кийим",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"}
 ];
 
-let cart=[];
+let currentUser=localStorage.getItem("abuUser")||"";
+let cart=JSON.parse(localStorage.getItem("abuCart")||"[]");
+let orders=JSON.parse(localStorage.getItem("abuOrders")||"[]");
+let favorites=JSON.parse(localStorage.getItem("abuFavorites")||"[]");
 let category="Баары";
 
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=products.filter(p=>
- (category==="Баары"||p.cat===category)&&p.name.toLowerCase().includes(q)
- );
- document.getElementById("products").innerHTML=list.map(p=>`
- <div class="product">
- <img src="${p.img}" alt="${p.name}">
- <div class="info">
- <div class="name">${p.name}</div>
- <div class="price">${p.price.toLocaleString("ru-RU")} сом</div>
- <button class="add" onclick="add(${p.id})">Себетке кошуу</button>
- <button class="buy" onclick="buyNow(${p.id})">Дароо заказ берүү</button>
- </div></div>`).join("")||"<p>Товар табылган жок.</p>";
+function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function sendDemoCode(){
+ let p=document.getElementById("regPhone").value.trim();
+ if(p.length<9){alert("Телефон номерин туура жазыңыз");return}
+ sessionStorage.setItem("abuPendingPhone",p);
+ document.getElementById("phoneStep").classList.add("hidden");
+ document.getElementById("codeStep").classList.remove("hidden");
 }
 
-function add(id){
- const p=products.find(x=>x.id===id);
- const item=cart.find(x=>x.id===id);
- if(item)item.qty++;
- else cart.push({...p,qty:1});
- renderCart();
+function backToPhone(){
+ document.getElementById("phoneStep").classList.remove("hidden");
+ document.getElementById("codeStep").classList.add("hidden");
 }
 
-function buyNow(id){
- cart=[];
- add(id);
- document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+function verifyDemoCode(){
+ let code=document.getElementById("otp").value.trim();
+ if(code!=="123456"){alert("Код туура эмес");return}
+ currentUser=sessionStorage.getItem("abuPendingPhone");
+ localStorage.setItem("abuUser",currentUser);
+ let users=JSON.parse(localStorage.getItem("abuProfiles")||"{}");
+ if(!users[currentUser])users[currentUser]={name:"",address:""};
+ save("abuProfiles",users);
+ startApp();
+}
+
+function startApp(){
+ document.getElementById("authPage").classList.remove("active");
+ document.getElementById("bottomNav").classList.remove("hidden");
+ showPage("homePage");
+ loadProfile();
+ renderCategories();
+ renderProducts();
+}
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="cartPage")renderCart();
+ if(id==="ordersPage")renderMyOrders();
+ if(id==="profilePage"){loadProfile();renderFavorites()}
+}
+
+function renderCategories(){
+ let cats=["Баары","Кийим","Бут кийим","Сумка","Аксессуар"];
+ document.getElementById("categories").innerHTML=cats.map(c=>
+ `<button class="${category===c?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`
+ ).join("");
+}
+
+function chooseCategory(c){category=c;renderCategories();renderProducts()}
+
+function card(p){
+ return `<div class="product">
+ <button class="heart" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"❤️":"♡"}</button>
+ <img src="${p.image}" onerror="this.src='https://placehold.co/400x300/222/gold?text=ABU+CARGO'">
+ <div class="pinfo">
+ <div class="pname">${safe(p.name)}</div>
+ <div class="price">${p.price} сом</div>
+ <button class="gold" onclick="addCart(${p.id})">Себетке кошуу</button>
+ <button class="dark" onclick="buyNow(${p.id})">Дароо заказ берүү</button>
+ </div></div>`;
+}
+
+function renderProducts(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=productsData.filter(p=>(category==="Баары"||p.category===category)&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.length?list.map(card).join(""):'<div class="empty">Товар жок</div>';
+}
+
+function addCart(id){
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({id,qty:1});
+ save("abuCart",cart);alert("Себетке кошулду!");
+}
+
+function buyNow(id){cart=[{id,qty:1}];save("abuCart",cart);showPage("cartPage");renderCart()}
+
+function changeQty(id,n){
+ let x=cart.find(p=>p.id===id);if(!x)return;
+ x.qty+=n;if(x.qty<1)cart=cart.filter(p=>p.id!==id);
+ save("abuCart",cart);renderCart();
 }
 
 function renderCart(){
- const box=document.getElementById("cartItems");
- if(!cart.length){
- box.textContent="Себет азырынча бош.";
- }else{
- box.innerHTML=cart.map(p=>`
- <div class="cartitem">
- <span>${p.name} × ${p.qty}<br>${p.price*p.qty} сом</span>
- <span>
- <button onclick="change(${p.id},-1)">−</button>
- <button onclick="change(${p.id},1)">+</button>
- </span></div>`).join("");
- }
- const sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
- document.getElementById("total").innerHTML=
- `Товардын жалпы баасы: ${sum.toLocaleString("ru-RU")} сом`;
+ let total=0;
+ let html=cart.map(x=>{
+  let p=productsData.find(y=>y.id===x.id);if(!p)return "";
+  total+=p.price*x.qty;
+  return `<div class="row"><img src="${p.image}"><div class="rowinfo"><b>${safe(p.name)}</b><p>${p.price*x.qty} сом</p><button onclick="changeQty(${p.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${p.id},1)">+</button></div></div>`;
+ }).join("");
+ document.getElementById("cartItems").innerHTML=html||'<div class="empty">Себет бош</div>';
+ document.getElementById("total").textContent=total;
 }
 
-function change(id,n){
- const p=cart.find(x=>x.id===id);
- if(!p)return;
- p.qty+=n;
- if(p.qty<=0)cart=cart.filter(x=>x.id!==id);
- renderCart();
+function placeOrder(){
+ if(!currentUser){alert("Адегенде катталыңыз");return}
+ if(!cart.length){alert("Себет бош");return}
+ let users=JSON.parse(localStorage.getItem("abuProfiles")||"{}");
+ let name=document.getElementById("buyerName").value.trim();
+ let address=document.getElementById("buyerAddress").value.trim();
+ if(!name||!address){alert("Аты-жөнүңүздү жана дарегиңизди толтуруңуз");return}
+ let items=cart.map(x=>{
+  let p=productsData.find(y=>y.id===x.id);
+  return {name:p.name,price:p.price,qty:x.qty};
+ });
+ let total=items.reduce((s,x)=>s+x.price*x.qty,0);
+ let order={
+  id:Date.now(),phone:currentUser,name,address,
+  items,total,status:"Кабыл алынды",weight:0,cargo:0,
+  date:new Date().toLocaleString("ky-KG")
+ };
+ orders.unshift(order);save("abuOrders",orders);
+ cart=[];save("abuCart",cart);renderCart();
+ alert("Заказ тиркемеге кабыл алынды!");
+ showPage("ordersPage");
 }
 
-function order(){
- const name=document.getElementById("customer").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const address=document.getElementById("address").value.trim();
- const message=document.getElementById("message");
- if(!cart.length){
- message.textContent="Адегенде товар тандаңыз.";
- return;
- }
- if(!name||!phone||!address){
- message.textContent="Бардык талааларды толтуруңуз.";
- return;
- }
- const sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const items=cart.map(p=>p.name+" × "+p.qty).join(", ");
- const text=
- "ABU CARGO ЗАКАЗЫ%0A"+
- "Аты: "+encodeURIComponent(name)+"%0A"+
- "Телефон: "+encodeURIComponent(phone)+"%0A"+
- "Дарек: "+encodeURIComponent(address)+"%0A"+
- "Товарлар: "+encodeURIComponent(items)+"%0A"+
- "Товардын баасы: "+sum+" сом%0A"+
- "Карго акысы товар келгенде салмагына жараша төлөнөт.";
- message.innerHTML="Заказ маалыматы даяр. Товардын баасы: "+sum+" сом. Карго акысы кийин эсептелет.";
- const url="https://wa.me/996227041575?text="+text;
- const link=document.createElement("a");
- link.href=url;
- link.target="_blank";
- link.rel="noopener";
- link.textContent="WhatsApp аркылуу заказды жөнөтүү";
- link.style="display:block;color:#e8bd55;margin-top:12px";
- message.appendChild(document.createElement("br"));
- message.appendChild(link);
+function renderMyOrders(){
+ let mine=orders.filter(o=>o.phone===currentUser);
+ document.getElementById("myOrders").innerHTML=mine.length?mine.map(o=>`
+ <div class="card"><b>Заказ № ${o.id}</b>
+ <p class="small">${safe(o.date)}</p>
+ <p>Статус: <b style="color:#e2b84c">${safe(o.status)}</b></p>
+ ${o.items.map(x=>`<p>${safe(x.name)} × ${x.qty} — ${x.price*x.qty} сом</p>`).join("")}
+ <h3>${o.total} сом</h3>
+ ${o.weight>0?`<p>Салмагы: ${o.weight} кг</p><p>Карго: ${o.cargo} сом</p>`:"<p class='note'>Карго акысы товар келгенде эсептелет.</p>"}
+ </div>`).join(""):'<div class="empty">Азырынча заказ жок</div>';
 }
 
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("categories").addEventListener("click",e=>{
- if(e.target.tagName==="BUTTON"){
- category=e.target.dataset.cat;
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- e.target.classList.add("active");
- render();
- }
-});
+function loadProfile(){
+ let users=JSON.parse(localStorage.getItem("abuProfiles")||"{}");
+ let p=users[currentUser]||{};
+ document.getElementById("profileName").value=p.name||"";
+ document.getElementById("profilePhone").value=currentUser;
+ document.getElementById("profileAddress").value=p.address||"";
+ document.getElementById("buyerName").value=p.name||"";
+ document.getElementById("buyerAddress").value=p.address||"";
+}
 
-render();
-renderCart();
+function saveProfile(){
+ let users=JSON.parse(localStorage.getItem("abuProfiles")||"{}");
+ users[currentUser]={
+ name:document.getElementById("profileName").value.trim(),
+ address:document.getElementById("profileAddress").value.trim()
+ };
+ save("abuProfiles",users);alert("Профиль сакталды!");
+}
+
+function toggleFavorite(id){
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
+ else favorites.push(id);
+ save("abuFavorites",favorites);renderProducts();renderFavorites();
+}
+
+function renderFavorites(){
+ let list=productsData.filter(p=>favorites.includes(p.id));
+ document.getElementById("favorites").innerHTML=list.length?list.map(card).join(""):'<p class="note">Тандалган товар жок</p>';
+}
+
+function openAdmin(){
+ let pin=prompt("Админдин сыноо PIN кодун киргизиңиз:");
+ if(pin!==ADMIN_PIN){alert("PIN туура эмес");return}
+ showPage("adminPage");renderAdmin();
+}
+
+function renderAdmin(){
+ document.getElementById("adminOrders").innerHTML=orders.length?orders.map(o=>`
+ <div class="card">
+ <b>Заказ № ${o.id}</b>
+ <p>Кардар: ${safe(o.name)}</p>
+ <p>Телефон: ${safe(o.phone)}</p>
+ <p>Дарек: ${safe(o.address)}</p>
+ ${o.items.map(x=>`<p>${safe(x.name)} × ${x.qty}</p>`).join("")}
+ <h3>${o.total} сом</h3>
+ <label>Заказ статусу</label>
+ <select onchange="updateStatus(${o.id},this.value)">
+ ${["Кабыл алынды","Иштетилүүдө","Жолдо","Келди","Берилди"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+ </select>
+ <label>Салмагы (кг)</label>
+ <input type="number" min="0" step="0.01" id="w${o.id}" value="${o.weight||""}" placeholder="Мисалы: 1.5">
+ <label>Карго акысы (сом)</label>
+ <input type="number" min="0" id="c${o.id}" value="${o.cargo||""}" placeholder="Карго суммасы">
+ <button class="gold" onclick="saveCargo(${o.id})">Салмак жана карго сактоо</button>
+ </div>`).join(""):'<div class="empty">Заказ жок</div>';
+}
+
+function updateStatus(id,status){
+ let o=orders.find(x=>x.id===id);if(!o)return;
+ o.status=status;save("abuOrders",orders);renderAdmin();
+}
+
+function saveCargo(id){
+ let o=orders.find(x=>x.id===id);if(!o)return;
+ o.weight=Number(document.getElementById("w"+id).value)||0;
+ o.cargo=Number(document.getElementById("c"+id).value)||0;
+ save("abuOrders",orders);renderAdmin();alert("Сакталды");
+}
+
+function logout(){
+ if(!confirm("Аккаунттан чыгасызбы?"))return;
+ localStorage.removeItem("abuUser");currentUser="";
+ document.getElementById("bottomNav").classList.add("hidden");
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById("authPage").classList.add("active");
+ backToPhone();
+ document.getElementById("otp").value="";
+}
+
+if(currentUser){startApp()}
 </script>
 </body>
-  </html>
-  
+ </html>
+ 
