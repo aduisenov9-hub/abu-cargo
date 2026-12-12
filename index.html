@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABU CARGO — Дүкөн</title>
+<title>ABU CARGO — Соода</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
 header{background:#191919;padding:17px;position:sticky;top:0;z-index:5;border-bottom:1px solid #bd963f}
-.logo{font-size:25px;font-weight:bold;color:#e8bd55}
+.logo{font-size:26px;font-weight:bold;color:#e8bd55}
 .logo span{color:white}
+.small{font-size:12px;color:#aaa}
 .search{width:100%;padding:13px;border-radius:10px;border:1px solid #bd963f;background:#292929;color:white;margin-top:14px;font-size:16px}
 nav{display:flex;gap:9px;overflow:auto;padding:13px}
 nav button{white-space:nowrap;background:#292929;color:white;border:1px solid #bd963f;padding:10px 14px;border-radius:20px}
@@ -21,71 +22,68 @@ h2{padding:0 15px;color:#e8bd55}
 .info{padding:10px}
 .name{font-size:14px;min-height:34px}
 .price{color:#f0c75e;font-size:18px;font-weight:bold;margin:9px 0}
-.small{font-size:12px;color:#aaa}
 button{cursor:pointer}
 .add,.buy{width:100%;padding:11px;border:0;border-radius:8px;font-weight:bold;margin-top:7px}
 .add{background:#d6ad4c;color:#111}
-.buy{background:#333;color:#fff;border:1px solid #d6ad4c}
-#cart{padding:15px;background:#1b1b1b;margin:15px;border-radius:12px}
-.cartitem{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #444;font-size:14px}
-.cartitem button{background:#333;color:white;border:0;padding:5px 9px;border-radius:5px}
+.buy{background:#333;color:white;border:1px solid #d6ad4c}
+#cart,#checkout{padding:15px;background:#1b1b1b;margin:15px;border-radius:12px}
+.cartitem{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #444;font-size:14px}
+.cartitem button{background:#333;color:white;border:0;padding:6px 10px;border-radius:5px}
 .total{font-size:18px;color:#f0c75e;font-weight:bold;margin-top:12px}
 input,textarea{width:100%;padding:12px;margin:6px 0;background:#292929;color:white;border:1px solid #555;border-radius:8px}
-#checkout{padding:15px;background:#202020;margin:15px;border-radius:12px}
 footer{text-align:center;padding:25px;color:#aaa}
-.hidden{display:none}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">ABU <span>CARGO</span></div>
-  <div class="small">Кытайдан Кыргызстанга товарлар</div>
-  <input class="search" id="search" placeholder="🔍 Товар издөө...">
+<div class="logo">ABU <span>CARGO</span></div>
+<div class="small">Кытайдан Кыргызстанга жеткирүү</div>
+<input class="search" id="search" placeholder="🔍 Товар издөө...">
 </header>
 
 <nav id="categories">
-  <button class="active" data-cat="Баары">Баары</button>
-  <button data-cat="Кийим">Кийим</button>
-  <button data-cat="Бут кийим">Бут кийим</button>
-  <button data-cat="Сумка">Сумка</button>
-  <button data-cat="Аксессуар">Аксессуар</button>
+<button class="active" data-cat="Баары">Баары</button>
+<button data-cat="Кийим">Кийим</button>
+<button data-cat="Бут кийим">Бут кийим</button>
+<button data-cat="Сумка">Сумка</button>
+<button data-cat="Аксессуар">Аксессуар</button>
 </nav>
 
 <h2>🔥 Популярдуу товарлар</h2>
 <div class="products" id="products"></div>
 
 <section id="cart">
-  <h2>🛒 Менин себетим</h2>
-  <div id="cartItems">Себет азырынча бош.</div>
-  <div class="total" id="total">Жалпы: 0 сом</div>
-  <p class="small">Карго: 200 сом / 1 кг</p>
+<h2>🛒 Менин себетим</h2>
+<div id="cartItems">Себет азырынча бош.</div>
+<div class="total" id="total">Товардын жалпы баасы: 0 сом</div>
+<p class="small">🚚 Карго акысы товар Кыргызстанга келгенде, салмагына жараша өзүнчө төлөнөт.</p>
 </section>
 
 <section id="checkout">
-  <h2>📦 Заказ берүү</h2>
-  <input id="customer" placeholder="Аты-жөнүңүз">
-  <input id="phone" placeholder="Телефон номериңиз">
-  <input id="address" placeholder="Жеткирүү же алуу дареги">
-  <button class="add" onclick="order()">ЗАКАЗДЫ ТЕКШЕРҮҮ</button>
-  <p id="message" class="small"></p>
+<h2>📦 Заказ берүү</h2>
+<input id="customer" placeholder="Аты-жөнүңүз">
+<input id="phone" placeholder="Телефон номериңиз">
+<input id="address" placeholder="Жеткирүү же алуу дареги">
+<button class="add" onclick="order()">ЗАКАЗДЫ ТЕКШЕРҮҮ</button>
+<p id="message" class="small"></p>
 </section>
 
 <footer>
-  <div class="logo">ABU CARGO</div>
-  <p>Кытай 🇨🇳 → Кыргызстан 🇰🇬</p>
-  <p>Колдоо кызматы: 0227 041575</p>
-  © 2026 ABU CARGO
+<div class="logo">ABU CARGO</div>
+<p>Кытай 🇨🇳 → Кыргызстан 🇰🇬</p>
+<p>Колдоо кызматы: 0227 041575</p>
+<p>© 2026 ABU CARGO</p>
 </footer>
 
 <script>
 const products=[
-{id:1,name:"Кара худи",cat:"Кийим",price:1200,weight:0.5,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"},
-{id:2,name:"Ак футболка",cat:"Кийим",price:650,weight:0.25,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
-{id:3,name:"Кроссовка",cat:"Бут кийим",price:2500,weight:0.9,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-{id:4,name:"Кара сумка",cat:"Сумка",price:1500,weight:0.6,img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"},
-{id:5,name:"Кол саат",cat:"Аксессуар",price:950,weight:0.2,img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"},
-{id:6,name:"Куртка",cat:"Кийим",price:3200,weight:1.2,img:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=500"}
+{id:1,name:"Кара худи",cat:"Кийим",price:1200,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"},
+{id:2,name:"Ак футболка",cat:"Кийим",price:650,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+{id:3,name:"Кроссовка",cat:"Бут кийим",price:2500,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{id:4,name:"Кара сумка",cat:"Сумка",price:1500,img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"},
+{id:5,name:"Кол саат",cat:"Аксессуар",price:950,img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"},
+{id:6,name:"Куртка",cat:"Кийим",price:3200,img:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=500"}
 ];
 
 let cart=[];
@@ -102,9 +100,8 @@ function render(){
  <div class="info">
  <div class="name">${p.name}</div>
  <div class="price">${p.price.toLocaleString("ru-RU")} сом</div>
- <div class="small">Болжолдуу салмагы: ${p.weight} кг</div>
  <button class="add" onclick="add(${p.id})">Себетке кошуу</button>
- <button class="buy" onclick="add(${p.id});document.getElementById('cart').scrollIntoView()">Дароо заказ берүү</button>
+ <button class="buy" onclick="buyNow(${p.id})">Дароо заказ берүү</button>
  </div></div>`).join("")||"<p>Товар табылган жок.</p>";
 }
 
@@ -116,10 +113,17 @@ function add(id){
  renderCart();
 }
 
+function buyNow(id){
+ cart=[];
+ add(id);
+ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
 function renderCart(){
  const box=document.getElementById("cartItems");
- if(!cart.length){box.textContent="Себет азырынча бош.";}
- else{
+ if(!cart.length){
+ box.textContent="Себет азырынча бош.";
+ }else{
  box.innerHTML=cart.map(p=>`
  <div class="cartitem">
  <span>${p.name} × ${p.qty}<br>${p.price*p.qty} сом</span>
@@ -129,10 +133,8 @@ function renderCart(){
  </span></div>`).join("");
  }
  const sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const weight=cart.reduce((s,p)=>s+p.weight*p.qty,0);
- const cargo=Math.round(weight*200);
  document.getElementById("total").innerHTML=
- `Товар: ${sum} сом<br>Салмагы: ${weight.toFixed(2)} кг<br>Карго: ${cargo} сом<br>Жалпы: ${sum+cargo} сом`;
+ `Товардын жалпы баасы: ${sum.toLocaleString("ru-RU")} сом`;
 }
 
 function change(id,n){
@@ -148,12 +150,34 @@ function order(){
  const phone=document.getElementById("phone").value.trim();
  const address=document.getElementById("address").value.trim();
  const message=document.getElementById("message");
- if(!cart.length){message.textContent="Адегенде товар тандаңыз.";return;}
- if(!name||!phone||!address){message.textContent="Бардык талааларды толтуруңуз.";return;}
+ if(!cart.length){
+ message.textContent="Адегенде товар тандаңыз.";
+ return;
+ }
+ if(!name||!phone||!address){
+ message.textContent="Бардык талааларды толтуруңуз.";
+ return;
+ }
  const sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const weight=cart.reduce((s,p)=>s+p.weight*p.qty,0);
- const cargo=Math.round(weight*200);
- message.textContent=`Заказ маалыматы даяр. Товар: ${sum} сом. Карго: ${cargo} сом. Жалпы: ${sum+cargo} сом. Заказ азырынча жөнөтүлгөн жок.`;
+ const items=cart.map(p=>p.name+" × "+p.qty).join(", ");
+ const text=
+ "ABU CARGO ЗАКАЗЫ%0A"+
+ "Аты: "+encodeURIComponent(name)+"%0A"+
+ "Телефон: "+encodeURIComponent(phone)+"%0A"+
+ "Дарек: "+encodeURIComponent(address)+"%0A"+
+ "Товарлар: "+encodeURIComponent(items)+"%0A"+
+ "Товардын баасы: "+sum+" сом%0A"+
+ "Карго акысы товар келгенде салмагына жараша төлөнөт.";
+ message.innerHTML="Заказ маалыматы даяр. Товардын баасы: "+sum+" сом. Карго акысы кийин эсептелет.";
+ const url="https://wa.me/996227041575?text="+text;
+ const link=document.createElement("a");
+ link.href=url;
+ link.target="_blank";
+ link.rel="noopener";
+ link.textContent="WhatsApp аркылуу заказды жөнөтүү";
+ link.style="display:block;color:#e8bd55;margin-top:12px";
+ message.appendChild(document.createElement("br"));
+ message.appendChild(link);
 }
 
 document.getElementById("search").addEventListener("input",render);
@@ -165,6 +189,7 @@ document.getElementById("categories").addEventListener("click",e=>{
  render();
  }
 });
+
 render();
 renderCart();
 </script>
